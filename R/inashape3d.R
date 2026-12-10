@@ -33,9 +33,6 @@
 #' # Random sample of points in a plane
 #' points <- matrix(c(5*runif(10000) - 2.5, rep(0.01, 5000)), nc = 3)
 #' in3d <- inashape3d(ashape3d.obj, points = points)
-#' plot(ashape3d.obj, transparency = 0.2)
-#' colors <- ifelse(in3d, "blue", "green")
-#' points3d(points, col = colors)
 #'
 #' @export inashape3d
 inashape3d <-

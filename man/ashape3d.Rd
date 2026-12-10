@@ -88,12 +88,10 @@ x <- rbind(T1, T2)
 alpha <- 0.25
 # 3D alpha-shape
 ashape3d.obj <- ashape3d(x, alpha = alpha)
-plot(ashape3d.obj)
 
 # For new values of alpha, we can use ashape3d.obj as input (faster)
 alpha <- c(0.15, 1)
 ashape3d.obj <- ashape3d(ashape3d.obj, alpha = alpha)
-plot(ashape3d.obj, indexAlpha = 2:3)
 
 }
 \references{

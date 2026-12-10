@@ -9,7 +9,7 @@ inashape3d(as3d, indexAlpha = 1, points)
 \arguments{
 \item{as3d}{An object of class \code{"ashape3d"} that represents the
 \eqn{\alpha}-shape of a given sample of points in the three-dimensional
-space, see \code{\link[alphashape3d]{ashape3d}}.}
+space, see \code{\link{ashape3d}}.}
 
 \item{indexAlpha}{A single value or vector with the indexes of
 \code{as3d$alpha} that should be used for the computation, see Details.}
@@ -46,11 +46,8 @@ ashape3d.obj <- ashape3d(x, alpha = 0.4)
 # Random sample of points in a plane
 points <- matrix(c(5*runif(10000) - 2.5, rep(0.01, 5000)), nc = 3)
 in3d <- inashape3d(ashape3d.obj, points = points)
-plot(ashape3d.obj, transparency = 0.2)
-colors <- ifelse(in3d, "blue", "green")
-points3d(points, col = colors)
 
 }
 \seealso{
-\code{\link[alphashape3d]{ashape3d}}
+\code{\link{ashape3d}}
 }

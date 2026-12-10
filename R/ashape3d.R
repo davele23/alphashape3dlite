@@ -66,6 +66,7 @@
 #' \code{pert} is set to TRUE).}
 #' @references Edelsbrunner, H., Mucke, E. P. (1994). Three-Dimensional Alpha
 #' Shapes. \emph{ACM Transactions on Graphics}, 13(1), pp.43-72.
+#' @importFrom geometry delaunayn
 #' @importFrom stats rnorm runif sd
 #' @examples
 #'
@@ -76,12 +77,10 @@
 #' alpha <- 0.25
 #' # 3D alpha-shape
 #' ashape3d.obj <- ashape3d(x, alpha = alpha)
-#' plot(ashape3d.obj)
 #'
 #' # For new values of alpha, we can use ashape3d.obj as input (faster)
 #' alpha <- c(0.15, 1)
 #' ashape3d.obj <- ashape3d(ashape3d.obj, alpha = alpha)
-#' plot(ashape3d.obj, indexAlpha = 2:3)
 #'
 #' @export ashape3d
 ashape3d <-
@@ -138,7 +137,7 @@ function (x, alpha, pert = FALSE, eps = 1e-09)
             storage.mode(tc) <- "integer"
             storage.mode(ORDM) <- "integer"
             tc <- .C("sortm", ORDM, as.integer(ntc), as.integer(4),
-                tc, PACKAGE = "alphashape3d")[[1]]
+                tc, PACKAGE = "alphashape3dlite")[[1]]
             tc.aux <- matrix(1:(4 * ntc), ncol = 4)
             tri <- rbind(tc[, -4], tc[, -3], tc[, -2], tc[, -1])
             t1 <- tri[, 1]
@@ -174,7 +173,7 @@ function (x, alpha, pert = FALSE, eps = 1e-09)
             m123 <- numeric(ntri)
             storage.mode(m123) <- "double"
             fm123 <- .C("fm123", x, as.integer(n), t1u, t2u,
-                t3u, as.integer(ntri), m123, PACKAGE = "alphashape3d")
+                t3u, as.integer(ntri), m123, PACKAGE = "alphashape3dlite")
             m123 <- fm123[[7]]
             m1230 <- +m123[ind.tri[tc.aux[, 1]]] - m123[ind.tri[tc.aux[,
                 2]]] + m123[ind.tri[tc.aux[, 3]]] - m123[ind.tri[tc.aux[,
@@ -228,7 +227,7 @@ function (x, alpha, pert = FALSE, eps = 1e-09)
                 num2 <- numeric(ned)
                 storage.mode(num2) <- "double"
                 fmk0 <- .C("fmk0", x, as.integer(n), e1u, e2u,
-                  as.integer(ned), mk0, num2, PACKAGE = "alphashape3d")
+                  as.integer(ned), mk0, num2, PACKAGE = "alphashape3dlite")
                 mk0 <- fmk0[[6]]
                 num.rho2 <- fmk0[[7]]
                 rho2 <- sqrt(0.25 * num.rho2)
@@ -246,7 +245,7 @@ function (x, alpha, pert = FALSE, eps = 1e-09)
                 storage.mode(num3) <- "double"
                 fmij0 <- .C("fmij0", x, as.integer(n), t1u, t2u,
                   t3u, as.integer(ntri), tri.aux, ind.ed, as.integer(ned),
-                  mk0, m23, m13, m12, num.rho2, num3, PACKAGE = "alphashape3d")
+                  mk0, m23, m13, m12, num.rho2, num3, PACKAGE = "alphashape3dlite")
                 m230 <- fmij0[[11]]
                 m130 <- fmij0[[12]]
                 m120 <- fmij0[[13]]
@@ -277,7 +276,7 @@ function (x, alpha, pert = FALSE, eps = 1e-09)
                 storage.mode(m1240) <- "double"
                 fmijk0 <- .C("fmijk0", x4, as.integer(n), tc,
                   as.integer(ntc), tc.aux, ind.tri, as.integer(ntri),
-                  m230, m130, m120, m2340, m1340, m1240, PACKAGE = "alphashape3d")
+                  m230, m130, m120, m2340, m1340, m1240, PACKAGE = "alphashape3dlite")
                 m2340 <- fmijk0[[11]]
                 m1340 <- fmijk0[[12]]
                 m1240 <- fmijk0[[13]]
@@ -332,7 +331,7 @@ function (x, alpha, pert = FALSE, eps = 1e-09)
                 mu3up <- numeric(ntri2)
                 storage.mode(mu3up) <- "double"
                 mus3 <- .C("int3", as.integer(ntri2), as.double(rf1),
-                  as.double(rf2), mu3, mu3up, PACKAGE = "alphashape3d")
+                  as.double(rf2), mu3, mu3up, PACKAGE = "alphashape3dlite")
                 mu3 <- c(mus3[[4]], rho4[in.tc[ih]])
                 Mu3 <- c(mus3[[5]], rho4[in.tc[ih]])
                 sign <- rep(c(1, -1, 1, -1), each = ntc)
@@ -369,7 +368,7 @@ function (x, alpha, pert = FALSE, eps = 1e-09)
                 storage.mode(at) <- "integer"
                 mus2 <- .C("int2", dup, as.integer(ned), as.integer(ntri),
                   in.trio, auxmu3, Mu3, mu2, mu2up, tri.aux,
-                  aux1, ind.ed, num.rho2, mk0, at, PACKAGE = "alphashape3d")
+                  aux1, ind.ed, num.rho2, mk0, at, PACKAGE = "alphashape3dlite")
                 mu2 <- mus2[[7]]
                 Mu2 <- mus2[[8]]
                 at2 <- mus2[[14]]
@@ -383,7 +382,7 @@ function (x, alpha, pert = FALSE, eps = 1e-09)
                 mu1up <- numeric(nvt)
                 storage.mode(mu1up) <- "double"
                 mus1 <- .C("int1", dup1, as.integer(nvt), as.integer(ned),
-                  in.edo, auxmu2, Mu2, mu1, mu1up, PACKAGE = "alphashape3d")
+                  in.edo, auxmu2, Mu2, mu1, mu1up, PACKAGE = "alphashape3dlite")
                 mu1 <- mus1[[7]]
                 Mu1 <- mus1[[8]]
                 tc.def <- cbind(tc, rho4)

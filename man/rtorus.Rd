@@ -26,11 +26,7 @@ radius is \eqn{r}, major radius is \eqn{R} and center is \eqn{ct}.
 \examples{
 
 T1 <- rtorus(2000, 0.5, 2.5)
-bbox3d(color = c("white", "black"))
-points3d(T1, col = 4)
-
 
 T2 <- rtorus(2000, 0.5, 2.5, ct = c(2, 0, 0.5), rotx = pi/2)
-points3d(T2, col = 2)
 
 }

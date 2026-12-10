@@ -27,7 +27,7 @@
 #' Otherwise \code{components_ashape3d} returns a list of vectors describing
 #' the connected components of the \eqn{\alpha}-shape for each selected value
 #' of \eqn{\alpha}.
-#' @seealso \code{\link{ashape3d}}, \code{\link{plot.ashape3d}}
+#' @seealso \code{\link{ashape3d}}
 #' @examples
 #'
 #' T1 <- rtorus(1000, 0.5, 2)
@@ -35,7 +35,6 @@
 #' x <- rbind(T1, T2)
 #' alpha <- c(0.25, 2)
 #' ashape3d.obj <- ashape3d(x, alpha = alpha)
-#' plot(ashape3d.obj, indexAlpha = "all")
 #'
 #' # Connected components of the alpha-shape for both values of alpha
 #' comp <- components_ashape3d(ashape3d.obj, indexAlpha = "all")
@@ -44,9 +43,6 @@
 #' table(comp[[1]])
 #' # Number of components and points in each component for alpha=2
 #' table(comp[[2]])
-#'
-#' # Plot the connected components for alpha=0.25
-#' plot(ashape3d.obj, byComponents = TRUE, indexAlpha = 1)
 #'
 #' @export components_ashape3d
 components_ashape3d <-
@@ -74,7 +70,7 @@ function (as3d, indexAlpha = 1)
         edgeSelectResult = .C("edgeselect", n = as.integer(nbPoints),
             x = as.double(as3d$x), ed = as.integer(as3d$edge[,
                 1:2]), nb = as.integer(dim(as3d$edge)[1]), alpha = as.double(as3d$alpha[iAlpha]),
-            nbfinal = as.integer(0), PACKAGE = "alphashape3d")
+            nbfinal = as.integer(0), PACKAGE = "alphashape3dlite")
         edges = as3d$edge[, 1:2][edgeSelectResult$ed[1:edgeSelectResult$nbfinal],
             ]
         adjacency = rep(list(NULL), nbPoints)
